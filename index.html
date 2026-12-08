@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Future of Cold Packs | Daniel's Individual Project</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    nav .tag {
+      font-size: 0.8rem;
+      background: #0284c722;
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      border: 1px solid var(--accent);
+    }
+
+    header {
+      width: 100%;
+      padding: 3.5rem 2rem 2rem 2rem;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    main.container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem 2rem 2rem;
+      flex: 1 0 auto;
+    }
+
+    section {
+      width: 100%;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      color: var(--text);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2rem;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .about-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-size: 1.05rem;
+      color: #cbd5e1;
+    }
+
+    .slide-link-box {
+      width: 100%;
+      margin-top: 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slide-link-box span {
+      color: #cbd5e1;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .slide-link {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .slide-link:hover {
+      background: var(--accent-hover);
+      color: #f8fafc;
+    }
+
+    .grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .info-box {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    .equation {
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin: 0.75rem 0;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--accent);
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .injury-list {
+      margin-top: 0.75rem;
+      padding-left: 1.25rem;
+      color: #cbd5e1;
+    }
+
+    .injury-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      width: 100%;
+    }
+
+    .steps li {
+      counter-increment: step;
+      background: var(--card-bg);
+      padding: 1rem 1rem 1rem 3.2rem;
+      border-radius: 10px;
+      position: relative;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--accent);
+      color: #0f172a;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .warning-box {
+      width: 100%;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid #f87171;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      color: #fecaca;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="brand">Daniel's Individual Project</span>
+    <span class="tag">Project Showcase</span>
+  </nav>
+
+  <header>
+    <h1>The Future of Cold Packs</h1>
+    <p>An instant cold pack using Urea and 10 mL of water for quick, bendable cooling.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>About The Project</h2>
+      <div class="about-card">
+        Regular ice packs melt too fast, leak water, and freeze rock-hard so they are hard to wrap around your body. <strong>The Future of Cold Packs</strong> uses a Ziploc outer bag with a smaller inner pouch and a 1:1 mix of Urea and 10 mL of water (about 10 g of Urea with 10 mL of water). When the inner pouch pops, the mix pulls heat in and gets cold right away without needing a freezer. It meets and goes past basic cold pack needs by staying bendy, portable, and ready whenever you need it.
+      </div>
+
+      <!-- LINK TO SLIDE PRESENTATION -->
+      <div class="slide-link-box">
+        <span>Project Slide Deck (Front &amp; Back Diagrams with Labels):</span>
+        <!-- Replace '#' with your actual Google Slides link -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="slide-link">Open Project Slide</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Injuries This Pack Helps With</h2>
+      <div class="info-box">
+        <p>This cold pack is made to help with two to three common injuries:</p>
+        <ul class="injury-list">
+          <li><strong>Sprained Ankles or Wrists:</strong> Cold helps lower swelling and numb sharp pain right after a twist or sprain.</li>
+          <li><strong>Bruises and Bumps:</strong> Cooling the spot slows blood flow under the skin so a bruise does not swell up as much.</li>
+          <li><strong>Sore Muscles:</strong> A quick cold pack helps calm tired or sore muscles after sports or exercise.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Urea + 10 mL Water</h3>
+          <p>Uses about 10 g of Urea and 10 mL of water (a 1:1 mix) so the pack gets cold fast when mixed.</p>
+        </div>
+        <div class="card">
+          <h3>Pop Pouch Design</h3>
+          <p>Uses a mini inner bag inside a Ziploc bag (testing a pop design) so water stays separate until you are ready.</p>
+        </div>
+        <div class="card">
+          <h3>Bendy &amp; Easy to Carry</h3>
+          <p>Stays soft and easy to wrap around arms, knees, or ankles without needing a freezer first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How It Works &amp; How to Use It</h2>
+      <ol class="steps">
+        <li><strong>Pop the Inner Bag:</strong> Squeeze or pop the mini bag inside the Ziploc bag so the 10 mL of water reaches the Urea.</li>
+        <li><strong>Shake to Mix:</strong> Gently shake the bag so the Urea and water mix evenly and start pulling in heat.</li>
+        <li><strong>Wrap and Cool:</strong> Place the cold pack over the sore or swollen spot for about 15 to 20 minutes.</li>
+      </ol>
+      <div class="warning-box">
+        <strong>Safety Warning:</strong> Do not put the cold pack straight on bare skin for too long—wrap it in a thin cloth or towel first. Do not eat or open the inside chemicals, and throw the bag away safely after use.
+      </div>
+    </section>
+
+    <section>
+      <h2>Chemical Reaction &amp; Conservation of Matter</h2>
+      <div class="info-box">
+        <p><strong>Endothermic Reaction:</strong> When Urea mixes with water, it takes in heat energy from around it, which makes the pack feel cold. That means the reaction is <strong>endothermic</strong>.</p>
+        <div class="equation">CO(NH<sub>2</sub>)<sub>2</sub>(s) + H<sub>2</sub>O(l) &rarr; CO(NH<sub>2</sub>)<sub>2</sub>(aq)</div>
+        <p><strong>Law of Conservation of Matter:</strong> Matter is not made or lost in a chemical change—the same atoms are just rearranged. The Urea and water inside the sealed bag have the same total mass before and after mixing, even though the solid Urea dissolves into liquid.</p>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <p>&copy; 2026 DaniezDev, DaniezOnSFUSD &amp; TheFutureOfColdPacks. All rights reserved. &mdash; The Future of Cold Packs (Created Dec 7, 2026, 8:20 PM PST)</p>
+</footer>
+
+</body>
+</html>
